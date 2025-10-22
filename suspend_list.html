@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suspend / Ban Users</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      width: 270px;
+      background-color: #343a40;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: white;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: 0.3s;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: #495057;
+      border-left: 3px solid white;
+    }
+
+    .sidebar .collapse .nav-link {
+      padding-left: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .top-navbar {
+      width: 100%;
+      background-color: #A1D336;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-navbar .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: white;
+      text-decoration: none;
+    }
+    .action-btn {
+    width: 90px; /* adjust as needed */
+  }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar d-flex flex-column p-3">
+    <h4 class="mb-4">Admin Panel</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item"><a href="adminpage.html" class="nav-link">Dashboard</a></li>
+
+      <!-- User Management -->
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#UserMenu" aria-expanded="true"
+          aria-controls="UserMenu">
+          User Management ▼
+        </a>
+        <div class="collapse show" id="UserMenu">
+          <ul class="nav flex-column ms-3">
+            <li><a href="suspend_list.html" class="nav-link active">Suspend / Ban Users</a></li>
+            <li><a href="transaction_log.html" class="nav-link">User Transactions</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Community Management -->
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#CommunityMenu" aria-expanded="false"
+          aria-controls="CommunityMenu">
+          Community Management ▼
+        </a>
+        <div class="collapse" id="CommunityMenu">
+          <ul class="nav flex-column ms-3">
+            <li><a href="community_requests.html" class="nav-link">Community Requests</a></li>
+            <li><a href="inactive_communities.html" class="nav-link">Inactive Communities</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item"><a href="#" class="nav-link">Reports</a></li>
+      <li class="nav-item"><a href="#" class="nav-link">Settings</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-grow-1">
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+      <a href="#" class="logo">PicklePlay</a>
+      <span>Admin</span>
+    </div>
+    <div class="flex-grow-1 p-4">
+      <h2>Suspend / Ban Users</h2>
+      <div class="table-responsive bg-white p-3 rounded shadow-sm">
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>Report ID</th>
+              <th>Reported User</th>
+              <th>Reported By</th>
+              <th>Reason</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Example Records -->
+            <tr>
+              <td>RPT001</td>
+              <td>john_doe</td>
+              <td>alice</td>
+              <td>Harassment in chat</td>
+              <td>2025-08-20</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Harassment in chat. Used offensive language multiple times.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT002</td>
+              <td>mike88</td>
+              <td>tommy</td>
+              <td>Spamming links</td>
+              <td>2025-08-21</td>
+              <td><span class="badge bg-success">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="User repeatedly posted spam links to external websites.">View</button>
+                <button class="btn btn-warning btn-sm action-btn">Suspend</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT003</td>
+              <td>sarah_k</td>
+              <td>linda</td>
+              <td>Offensive profile picture</td>
+              <td>2025-08-18</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Consistently bullied another member in chat.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT004</td>
+              <td>peter23</td>
+              <td>jack</td>
+              <td>Scamming users</td>
+              <td>2025-08-17</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Consistently bullied another member in chat.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT005</td>
+              <td>amy99</td>
+              <td>bob</td>
+              <td>Abusive messages</td>
+              <td>2025-08-15</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Sent repeated abusive messages to other members.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT006</td>
+              <td>leo</td>
+              <td>emma</td>
+              <td>Fake profile</td>
+              <td>2025-08-14</td>
+              <td><span class="badge bg-success">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Account suspected of being fake with stolen images.">View</button>
+                <button class="btn btn-warning btn-sm action-btn">Suspend</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT007</td>
+              <td>nancy</td>
+              <td>george</td>
+              <td>Hate speech</td>
+              <td>2025-08-13</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Used hate speech against community members.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT008</td>
+              <td>chris21</td>
+              <td>david</td>
+              <td>Bullying</td>
+              <td>2025-08-12</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Consistently bullied another member in chat.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>RPT009</td>
+              <td>zoe88</td>
+              <td>mark</td>
+              <td>Sharing illegal content</td>
+              <td>2025-08-11</td>
+              <td><span class="badge bg-warning">Suspended Once</span></td>
+              <td>
+                <button class="btn btn-info btn-sm action-btn" data-bs-toggle="modal" data-bs-target="#viewModal"
+                  data-reason="Consistently bullied another member in chat.">View</button>
+                <button class="btn btn-danger btn-sm action-btn">Ban</button>
+                <button class="btn btn-secondary btn-sm action-btn">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title">Report Details</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p id="reportReason">Reason details will appear here...</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Show reason in modal dynamically
+    const viewModal = document.getElementById('viewModal');
+    viewModal.addEventListener('show.bs.modal', function (event) {
+      const button = event.relatedTarget;
+      const reason = button.getAttribute('data-reason');
+      document.getElementById('reportReason').innerText = reason;
+    });
+  </script>
+</body>
+
+</html>

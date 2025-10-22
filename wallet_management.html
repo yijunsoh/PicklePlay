@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Management - PicklePlay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: url("pickleball-equipmenton-court2.jpg") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background-color: #A1D336;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .profile-img-navbar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .side-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .wallet-balance {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .wallet-overview p {
+            margin: 0;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: #000;
+        }
+
+        .card-link:hover {
+            text-decoration: none;
+        }
+
+        .transaction-table td,
+        .transaction-table th {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="login.html">
+            <img src="logoV3.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-center me-2">
+            PicklePlay
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="community.html">Community</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="search_page.html">Search</a>
+                </li>
+            </ul>
+
+            <!-- User profile -->
+             <div class="d-flex align-items-center text-white fw-bold">
+                    YI JUN &nbsp;
+                    <a class="navbar-brand" href="editprofile.html">
+                        <img src="profile_image.jpg" alt="Profile"
+                            class="profile-img-navbar">
+                        </a>
+
+                </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Left: Wallet chart + Top Up / Withdraw -->
+            <div class="col-md-5">
+                <!-- Back Button -->
+                <a href="editprofile.html" class="btn btn-secondary mb-3">&larr; Back</a>
+
+                <!-- Wallet Chart -->
+                <div class="side-box text-center">
+                    <h5 class="mb-3">💰 Wallet Overview</h5>
+                    <canvas id="walletChart" style="max-height:250px;"></canvas>
+                    <div class="mt-3">
+                        <span class="badge bg-success">Balance</span>
+                        <span class="badge bg-primary">Escrow</span>
+                        <span class="badge bg-danger">Spent</span>
+                    </div>
+                    <div class="wallet-balance mt-2">RM 250.00</div>
+                    <div class="wallet-overview text-muted">
+                        <p>Total Escrow: RM 120.00</p>
+                        <p>Total Spent: RM 80.00</p>
+                    </div>
+                </div>
+
+                <!-- Action Cards -->
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <a href="top_up.html" class="card card-link text-center p-3 h-100">
+                            <h5>💳 Top Up</h5>
+                        </a>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <a href="withdraw.html" class="card card-link text-center p-3 h-100">
+                            <h5>💸 Withdraw</h5>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+           <!-- Right: Transactions -->
+<div class="col-md-7">
+    <div class="side-box">
+        <h5 class="mb-3">📄 Payment Transactions</h5>
+
+        <!-- Filters -->
+        <div class="row mb-3">
+            <div class="col-md-6 mb-2">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search by date or type">
+            </div>
+            <div class="col-md-6 mb-2">
+                <select id="filterType" class="form-select">
+                    <option value="all" selected>All Types</option>
+                    <option value="Escrow">Escrow</option>
+                    <option value="Released">Released</option>
+                </select>
+            </div>
+        </div>
+
+        <table class="table table-striped transaction-table" id="transactionTable">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount (RM)</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2025-08-01</td>
+                    <td>Escrow</td>
+                    <td>RM 50.00</td>
+                    <td>Pending</td>
+                    <td><button class="btn btn-sm btn-primary">View</button></td>
+                </tr>
+                <tr>
+                    <td>2025-08-03</td>
+                    <td>Released</td>
+                    <td>RM 30.00</td>
+                    <td>Completed</td>
+                    <td><button class="btn btn-sm btn-primary">View</button></td>
+                </tr>
+                <tr>
+                    <td>2025-08-05</td>
+                    <td>Escrow</td>
+                    <td>RM 70.00</td>
+                    <td>Pending</td>
+                    <td><button class="btn btn-sm btn-primary">View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <script>
+        // Wallet Chart
+        const ctx = document.getElementById('walletChart').getContext('2d');
+        const walletChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Balance', 'Escrow', 'Spent'],
+                datasets: [{
+                    data: [250, 120, 80],
+                    backgroundColor: [
+                        'rgba(25, 135, 84, 0.8)',
+                        'rgba(13, 110, 253, 0.8)',
+                        'rgba(220, 53, 69, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(25, 135, 84, 1)',
+                        'rgba(13, 110, 253, 1)',
+                        'rgba(220, 53, 69, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+    <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterType = document.getElementById('filterType');
+    const table = document.getElementById('transactionTable').getElementsByTagName('tbody')[0];
+
+    // Function to filter and search table
+    function filterTransactions() {
+        const search = searchInput.value.toLowerCase();
+        const typeFilter = filterType.value;
+
+        Array.from(table.rows).forEach(row => {
+            const date = row.cells[0].textContent.toLowerCase();
+            const type = row.cells[1].textContent;
+
+            const matchesSearch = date.includes(search) || type.toLowerCase().includes(search);
+            const matchesType = (typeFilter === 'all') || (type === typeFilter);
+
+            row.style.display = (matchesSearch && matchesType) ? '' : 'none';
+        });
+
+        sortTableByDate();
+    }
+
+    // Sort table rows by date descending
+    function sortTableByDate() {
+        const rows = Array.from(table.rows)
+            .filter(row => row.style.display !== 'none');
+
+        rows.sort((a, b) => new Date(b.cells[0].textContent) - new Date(a.cells[0].textContent));
+
+        rows.forEach(row => table.appendChild(row));
+    }
+
+    searchInput.addEventListener('input', filterTransactions);
+    filterType.addEventListener('change', filterTransactions);
+
+    // Initial sort
+    sortTableByDate();
+</script>
+
+</body>
+</html>

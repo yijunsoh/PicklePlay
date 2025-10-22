@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search & Filter - PicklePlay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url("pickleball-equipmenton-court2.jpg") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background-color: #A1D336;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .profile-img-navbar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .content-container {
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            margin-top: 20px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .result-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+        }
+
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="login.html">
+                <img src="logoV3.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-center me-2">
+                PicklePlay
+            </a>
+
+            <!-- Toggle button for mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="community.html">Community</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="search_page.html">Search</a>
+                    </li>
+                </ul>
+
+                <!-- User profile -->
+                <div class="d-flex align-items-center text-white fw-bold">
+                    YI JUN &nbsp;
+                    <a class="navbar-brand" href="editprofile.html">
+                        <img src="profile_image.jpg" alt="Profile" class="profile-img-navbar">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="content-container">
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="searchTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="players-tab" data-bs-toggle="tab" data-bs-target="#players"
+                    type="button" role="tab">Players</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="communities-tab" data-bs-toggle="tab" data-bs-target="#communities"
+                    type="button" role="tab">Communities</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="games-tab" data-bs-toggle="tab" data-bs-target="#games" type="button"
+                    role="tab">Games</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="competitions-tab" data-bs-toggle="tab" data-bs-target="#competitions"
+                    type="button" role="tab">Competitions</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+
+            <!-- Players -->
+            <div class="tab-pane fade show active" id="players" role="tabpanel">
+                <div class="filter-bar mt-3">
+                    <input type="text" class="form-control w-50" placeholder="Search player by name">
+                    <select class="form-select w-auto">
+                        <option value="">Filter: All</option>
+                        <option value="newest">Newest Members</option>
+                    </select>
+                    <button class="btn btn-success">Search</button>
+                </div>
+
+                <div class="mt-4">
+                    <div class="result-card">
+                        <h6>John Doe</h6>
+                        <p>New player joined last week</p>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#friendModal">Add
+                            Friend</button>
+                        <button class="btn btn-warning btn-sm">⭐ Favorite</button>
+                    </div>
+                    <div class="result-card">
+                        <h6>Sarah Smith</h6>
+                        <p>Active since July 2025</p>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#friendModal">Add
+                            Friend</button>
+                        <button class="btn btn-warning btn-sm">⭐ Favorite</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communities -->
+            <div class="tab-pane fade" id="communities" role="tabpanel">
+                <div class="filter-bar mt-3">
+                    <input type="text" class="form-control w-50" placeholder="Search community by name">
+                    <select class="form-select w-auto">
+                        <option value="">Filter: All</option>
+                        <option value="newest">Newest Communities</option>
+                    </select>
+                    <button class="btn btn-success">Search</button>
+                </div>
+
+                <div class="mt-4">
+                    <div class="result-card">
+                        <h6>Pickleball Champs</h6>
+                        <p>Created Aug 2025 - 50 members</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-success btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#joinCommunityModal">Join</button>
+                    </div>
+                    <div class="result-card">
+                        <h6>Weekend Warriors</h6>
+                        <p>Created July 2025 - 30 members</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-success btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#joinCommunityModal">Join</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games -->
+            <div class="tab-pane fade" id="games" role="tabpanel">
+                <div class="filter-bar mt-3">
+                    <input type="text" class="form-control w-50" placeholder="Search player by name">
+                    <select class="form-select w-auto">
+                        <option value="">Filter: All</option>
+                        <option value="newest">Newest Games</option>
+                    </select>
+                    <button class="btn btn-success">Search</button>
+                </div>
+                <div class="mt-4">
+                    <div class="result-card">
+                        <h6>Friendly Match at KL Court</h6>
+                        <p>Date: Aug 28, 2025 | Free to Join</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-success btn-sm">Request to Join</button>
+                    </div>
+                    <div class="result-card">
+                        <h6>Weekend Practice Session</h6>
+                        <p>Date: Sept 1, 2025 | Fee: RM20</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-success btn-sm">Request to Join</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Competitions -->
+            <div class="tab-pane fade" id="competitions" role="tabpanel">
+                <div class="filter-bar mt-3">
+                    <input type="text" class="form-control w-50" placeholder="Search player by name">
+                    <select class="form-select w-auto">
+                        <option value="">Filter: All</option>
+                        <option value="newest">Newest Competition</option>
+                    </select>
+                    <button class="btn btn-success">Search</button>
+                </div>
+                <div class="mt-4">
+                    <div class="result-card">
+                        <h6>Pickleball Open 2025</h6>
+                        <p>Date: Sept 5, 2025 | Available Seats: 20</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#registerModal">Register</button>
+                    </div>
+                    <div class="result-card">
+                        <h6>Summer Smash Tournament</h6>
+                        <p>Date: Aug 30, 2025 | Available Seats: 5</p>
+                        <button class="btn btn-info btn-sm">View</button>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                            data-bs-target="#registerModal">Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friend Modal -->
+    <div class="modal fade" id="friendModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Send Friend Request</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Do you want to send a friend request?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success">Yes, Send</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Community Modal -->
+    <div class="modal fade" id="joinCommunityModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Join Community</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Send a request to join this community?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success">Yes, Join</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Register for Competition</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Do you want to register for this competition?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success">Yes, Register</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
